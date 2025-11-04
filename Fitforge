@@ -1,0 +1,88 @@
+/* FitForge - Extras Contém: mockups JSX (Figma-style), PWA + Android notes, planos por nível/equipamento, gamificação e artefatos exportáveis.
+
+OBS: Este arquivo é complementar ao FitForge - App.jsx e foi gerado para acelerar o desenvolvimento. */
+
+import React from 'react';
+
+export function Screen_LoginMock() { return ( <div className="w-[360px] h-[780px] rounded-2xl shadow p-6 bg-white"> <div className="text-2xl font-bold mb-4">FitForge</div> <div className="text-sm text-gray-500 mb-6">Login para começar</div> <input className="w-full p-3 border rounded mb-3" placeholder="Email" /> <input className="w-full p-3 border rounded mb-3" placeholder="Senha" /> <button className="w-full p-3 bg-indigo-600 text-white rounded">Entrar</button> <div className="mt-4 text-xs text-gray-500">Ou crie uma conta — flow de onboarding com peso/altura/objetivo</div> </div> ); }
+
+export function Screen_DashboardMock() { return ( <div className="w-[360px] h-[780px] rounded-2xl shadow p-4 bg-gradient-to-b from-gray-50 to-white"> <div className="flex justify-between items-center mb-4"> <div> <div className="text-base font-semibold">Olá, Usuário</div> <div className="text-xs text-gray-500">Meta: Ganho muscular</div> </div> <div className="text-sm">XP: 320</div> </div> <div className="bg-white p-3 rounded mb-3">Resumo — Peso, IMC, Calorias</div> <div className="bg-white p-3 rounded mb-3">Missões ativas — lista</div> <div className="bg-white p-3 rounded">Último treino — botão "Continuar"</div> </div> ); }
+
+/* Export notes for designer:
+
+Tipografias: Inter / Poppins
+
+Paleta primária: indigo-600 (#4F46E5), secundária: purple-600 (#7C3AED)
+
+Export 8 mockups: login, onboarding stepper, dashboard, plan, workout detail, timer, nutrition, profile */
+
+
+/* PWA & Android (resumo prático)
+
+Files to add to /public:
+
+manifest.webmanifest
+
+icons/icon-192.png
+
+icons/icon-512.png
+
+sw.js (service worker template or Workbox setup)
+
+
+Suggested manifest.webmanifest: { "name": "FitForge", "short_name": "FitForge", "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#4F46E5", "icons": [ { "src":"/icons/icon-192.png","sizes":"192x192","type":"image/png" }, { "src":"/icons/icon-512.png","sizes":"512x512","type":"image/png" } ] }
+
+Service worker (basic): cache app shell and fallback to network for API calls. Use Workbox if you want advanced strategies.
+
+Build & publish steps (quick):
+
+1. npm run build
+
+
+2. deploy static site to Vercel/Netlify/Firebase
+
+
+3. test with Lighthouse and adjust cache strategies
+
+
+
+To build Android bundle (recommended path):
+
+Use Capacitor: https://capacitorjs.com
+
+1. npm run build
+
+
+2. npx cap add android
+
+
+3. npx cap copy android
+
+
+4. Open Android Studio, sign app, build bundle (AAB) or APK
+
+
+
+Alternative: use TWA + Bubblewrap for Play Store wrapper of web app. */
+
+
+/* Planos detalhados (algoritmo de geração)
+
+generatePlan({ goal, level, equipment, weight, height, age }): - level: 'beginner' | 'intermediate' | 'advanced' - equipment: 'gym' | 'home_dumbbells' | 'home_bodyweight'
+
+Heurísticas adicionadas: - Beginner: 3 strength days (full) + 2 low-intensity cardio + mobility - Intermediate: 4 strength (upper/lower split) + 2 cardio/conditioning - Advanced: Push/Pull/Legs + upper accessory + 1 conditioning; weekly periodization
+
+Example (Beginner, Gym): Day1: Full Body - Squat 3x8, Bench 3x8, Row 3x8 (missão: técnica 3x sem falhar) Day2: Cardio 20-30min Day3: Full Body - Deadlift 3x5, Overhead Press 3x6, Pullups 3xAMRAP Day4: Mobility / Active recovery Day5: Full Body - Goblet Squat 3x10, Incline DB 3x10, RDL 3x8 Day6: Cardio intervalo Day7: Descanso
+
+Missões adaptativas: o gerador escolhe missões por exercício (ex: +1 rep, manter RPE, redução de descanso) */
+
+/* Gamificação & Monetização (notas)
+
+XP por exercício concluído; missões semanais que dão XP bônus
+
+Níveis desbloqueiam: planos avançados, treinos focados, receitas premium
+
+Endpoint sugerido para backend: /api/progress (salvar progresso, sincronizar entre dispositivos) */
+
+
+export default function ExtrasPlaceholder(){ return ( <div className="p-4 bg-white rounded shadow"> <h2 className="font-bold">FitForge - Extras</h2> <p className="text-sm text-gray-600">Este ficheiro contém artefatos de apoio: mockups, manifest template, service worker notes e lógica estendida para geração de planos.</p> </div> ); }
